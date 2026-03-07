@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cloud Nest Credentials</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f2f2f2;
+text-align:center;
+padding-top:60px;
+}
+
+h1{
+color:#1f5f5b;
+}
+
+table{
+margin:auto;
+border-collapse:collapse;
+width:500px;
+background:white;
+}
+
+th,td{
+border:1px solid #ccc;
+padding:12px;
+text-align:center;
+}
+
+th{
+background:#1f5f5b;
+color:white;
+}
+
+td[contenteditable]{
+background:#fafafa;
+}
+
+button{
+background:#1f5f5b;
+color:white;
+border:none;
+padding:8px 14px;
+cursor:pointer;
+margin:2px;
+}
+
+button:hover{
+background:#174a47;
+}
+
+.deleteBtn{
+background:#c0392b;
+}
+
+.deleteBtn:hover{
+background:#922b21;
+}
+
+.addBtn{
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Cloud Nest User Credentials</h1>
+
+<table id="credTable">
+
+<tr>
+<th>ID</th>
+<th>Password</th>
+<th>Copy</th>
+<th>Delete</th>
+</tr>
+
+<tr>
+<td contenteditable="true">2</td>
+<td contenteditable="true">alpha123</td>
+<td><button onclick="copyRow(this)">Copy</button></td>
+<td><button class="deleteBtn" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td contenteditable="true">3</td>
+<td contenteditable="true">beta456</td>
+<td><button onclick="copyRow(this)">Copy</button></td>
+<td><button class="deleteBtn" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td contenteditable="true">4</td>
+<td contenteditable="true">gamma789</td>
+<td><button onclick="copyRow(this)">Copy</button></td>
+<td><button class="deleteBtn" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+</table>
+
+<br>
+
+<button class="addBtn" onclick="addRow()">Add ID</button>
+
+<script>
+
+function copyRow(btn){
+let row = btn.parentElement.parentElement
+let id = row.cells[0].innerText
+let pass = row.cells[1].innerText
+
+let text = "ID: " + id + " Password: " + pass
+
+navigator.clipboard.writeText(text)
+
+alert("Copied: " + text)
+}
+
+function deleteRow(btn){
+
+let confirmDelete = confirm("Do you want to delete this ID?")
+
+if(confirmDelete){
+let row = btn.parentElement.parentElement
+row.remove()
+}
+
+}
+
+function addRow(){
+
+let table = document.getElementById("credTable")
+
+let row = table.insertRow()
+
+let idCell = row.insertCell(0)
+let passCell = row.insertCell(1)
+let copyCell = row.insertCell(2)
+let deleteCell = row.insertCell(3)
+
+idCell.contentEditable = "true"
+passCell.contentEditable = "true"
+
+idCell.innerText = "new"
+passCell.innerText = "password"
+
+copyCell.innerHTML = '<button onclick="copyRow(this)">Copy</button>'
+deleteCell.innerHTML = '<button class="deleteBtn" onclick="deleteRow(this)">Delete</button>'
+
+}
+
+</script>
+
+</body>
+</html>
